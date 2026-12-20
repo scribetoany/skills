@@ -16,9 +16,14 @@ go to stdout, progress to stderr. Every command takes `--json`.
 scribetoany --version
 ```
 
-If it isn't installed, use `npx -y scribetoany@0.1.6` in place of `scribetoany`
-everywhere below (Node.js 20+). Ask the user before running
-`npm i -g scribetoany`.
+If the command isn't found, stop and ask the user to install the CLI
+(Node.js 20 or later), then check again:
+
+```bash
+npm i -g scribetoany
+```
+
+Don't install it yourself, and don't run it through `npx` instead.
 
 ## 2. Make sure the user is signed in
 
