@@ -31,10 +31,10 @@ Then ask your agent:
 
 ## What it runs, sends and stores
 
-- **Runs:** the `scribetoany` CLI from npm (Node.js 20 or later). The agent
-  asks you before it installs it globally; otherwise it runs a pinned
-  `npx -y scribetoany@0.1.6`. The plugin has no hooks and no MCP server for
-  Claude Code.
+- **Runs:** the `scribetoany` CLI from npm (Node.js 20 or later), which you
+  install yourself with `npm i -g scribetoany`. If it's missing, the agent
+  asks you to install it; it never installs or downloads it on its own.
+  The plugin has no hooks and no MCP server for Claude Code.
 - **Signs in:** `scribetoany auth login` opens scribetoany.com in your browser,
   where you sign in and approve "ScribeToAny CLI". The access token is saved
   on your computer in `~/.config/scribetoany/credentials.json`; the skill
