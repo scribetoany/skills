@@ -67,10 +67,18 @@ scribetoany get <id> --wait --format srt --json       # run in the background
 ```
 
 With `--json`, `transcribe` and `get` print
-`{ id, name, status, language, durationSec, planLimit, url, output }`,
-where `output` is the saved file's path. `planLimit` is set when the
-recording was longer than the plan allows per file and only its start was
-transcribed: always tell the user, using its `message`.
+`{ id, name, status, language, durationSec, planLimit, languageUncertain,
+languageNotice, url, output }`, where `output` is the saved file's path.
+`planLimit` is set when the recording was longer than the plan allows per
+file and only its start was transcribed: always tell the user, using its
+`message`.
+
+`languageUncertain: true` means ScribeToAny couldn't tell which language is
+spoken (`language` is only its best guess), so the text may be wrong. It is
+also a common reason for a failed job: the failure message then carries the
+same notice. Tell the user what `languageNotice` says, ask which language
+is spoken, and run it again with `--language <code>`. Don't rerun with a
+guessed language unless the user confirms it.
 
 ## 4. Use the result
 
@@ -90,7 +98,7 @@ format), `scribetoany usage --json` (plan, files today, minutes left).
 | 2 | bad input (missing file, unsupported type, output exists, bad option) | fix the command |
 | 3 | not signed in or sign-in expired | `scribetoany auth login` |
 | 4 | plan limit: daily files, monthly minutes or too many at once | show `scribetoany usage`; plans at https://scribetoany.com/pricing |
-| 5 | transcription failed | show the error to the user; don't retry blindly |
+| 5 | transcription failed | show the error to the user; if it says the language couldn't be detected, ask which language is spoken and rerun with `--language`; otherwise don't retry blindly |
 | 6 | network or server error | retry once, then report |
 | 7 | not finished yet | `scribetoany get <id> --wait` |
 
