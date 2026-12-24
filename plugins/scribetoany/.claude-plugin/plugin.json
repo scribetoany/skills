@@ -1,6 +1,6 @@
 {
   "name": "scribetoany",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Transcribe local audio and video files (or public links) into text, SRT or VTT subtitles with the ScribeToAny CLI.",
   "author": {
     "name": "ScribeToAny",

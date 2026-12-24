@@ -53,6 +53,13 @@ scribetoany transcribe interview.m4a --format srt --json
 - `--speakers` for interviews, meetings and podcasts with several voices;
   `--speakers 3` if the user knows how many.
 - `--translate-to-english` to get English text from non-English speech.
+- `--vocabulary "Kubernetes, Siobhan Nguyen"` when the user names people,
+  brands or technical terms said in the recording, or they are plain from
+  the request or the file name: they are much more likely to be spelled
+  right. Up to 30, separated by commas, 40 characters each. Don't guess
+  names, and don't fill the list with ordinary words.
+- `--chinese-script traditional` when the user writes in Traditional Chinese
+  or asks for it. Chinese speech comes out in Simplified otherwise.
 - `--out <path>` picks the file (or a directory); without it the result is
   `./<file name>.<format>`. An existing file is not overwritten unless you
   add `--force`. `--out -` prints the transcript instead.
@@ -85,6 +92,12 @@ guessed language unless the user confirms it.
 Read the saved file; for long transcripts, read it in parts instead of
 printing all of it into the conversation. `url` opens the transcript in
 the ScribeToAny editor, where the user can fix words and speakers.
+
+If names came out wrong, tell the user which ones look wrong and offer to
+transcribe again with `--vocabulary`; it counts toward the plan again.
+
+`Unknown option '--vocabulary'` (or `'--chinese-script'`) means the CLI is
+older than 0.1.8: ask the user to run `npm i -g scribetoany@latest`.
 
 Other commands: `scribetoany list --json` (recent transcripts and ids),
 `scribetoany get <id> --format vtt` (any finished transcript again, in any

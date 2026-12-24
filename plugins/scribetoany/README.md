@@ -29,6 +29,8 @@ Then ask your agent:
 
 > 把桌面上的 lecture.mp4 转成文字稿。
 
+> Transcribe `standup.m4a`. The people are Siobhan Nguyen and Joaquin Etxeberria.
+
 ## What it runs, sends and stores
 
 - **Runs:** the `scribetoany` CLI from npm (Node.js 20 or later), which you
