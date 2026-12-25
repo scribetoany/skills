@@ -50,8 +50,9 @@ scribetoany transcribe interview.m4a --format srt --json
   milliseconds and speakers.
 - `--language <code>` when the user says which language is spoken (Whisper
   codes: `en`, `zh`, `ja`, `es`…). Leave it out to detect it.
-- `--speakers` for interviews, meetings and podcasts with several voices;
-  `--speakers 3` if the user knows how many.
+- `--speakers` when it matters who said what (interviews, meetings, podcasts
+  with several voices); `--speakers 3` if the user knows how many. It takes
+  longer, so leave it out for a single speaker.
 - `--translate-to-english` to get English text from non-English speech.
 - `--vocabulary "Kubernetes, Siobhan Nguyen"` when the user names people,
   brands or technical terms said in the recording, or they are plain from
@@ -77,8 +78,21 @@ With `--json`, `transcribe` and `get` print
 `{ id, name, status, language, durationSec, planLimit, languageUncertain,
 languageNotice, url, output }`, where `output` is the saved file's path.
 `planLimit` is set when the recording was longer than the plan allows per
-file and only its start was transcribed: always tell the user, using its
-`message`.
+file and only its start is in the result: always tell the user, using its
+`message`. The saved file ends there too, so don't present a summary of it as
+covering the whole recording.
+
+`planLimit.fullReady: true` means the rest is already transcribed and waits
+on the transcript's page (`url`), where a paid plan or a minute pack opens
+it. Say that once, as information, and carry on with the part you have. When
+the user says it is open, fetch the same id again; don't transcribe the file
+a second time, which would use their minutes:
+
+```bash
+scribetoany get <id> --format srt --out <same path> --force --json
+```
+
+If `planLimit` is still set, it isn't open yet.
 
 `languageUncertain: true` means ScribeToAny couldn't tell which language is
 spoken (`language` is only its best guess), so the text may be wrong. It is
