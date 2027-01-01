@@ -134,7 +134,10 @@ format), `scribetoany usage --json` (plan, files today, minutes left).
 - The file is uploaded to ScribeToAny and counts toward the user's plan.
   Check `scribetoany usage` before a large batch. Ask first when the user
   hasn't asked for a transcription, or the recording looks confidential.
-- YouTube, TikTok and Instagram links can't be fetched: download the video
-  first (with the user's say-so), then transcribe the file.
+- TikTok and Instagram links can't be fetched: download the video first
+  (with the user's say-so), then transcribe the file. Do the same when a
+  YouTube link is refused (`YOUTUBE_UNSUPPORTED`, exit code 2). On the free
+  plan only the first 5 minutes of a YouTube video are transcribed, and
+  `planLimit` says so.
 - Never print, log or copy the token, `SCRIBETOANY_TOKEN` or the
   credentials file (`~/.config/scribetoany/credentials.json`).
